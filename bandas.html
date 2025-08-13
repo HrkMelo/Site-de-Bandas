@@ -438,3 +438,261 @@
     </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu de Acessibilidade Avançado</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/opendyslexic@1.0.0/opendyslexic.min.css">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f6f5;
+      color: #333333;
+      transition: all 0.3s ease;
+      line-height: 1.6;
+    }
+    .accessibility-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #007bff;
+      color: #ffffff;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.2s ease;
+      z-index: 1001;
+    }
+    .accessibility-toggle:hover, .accessibility-toggle:focus {
+      background-color: #0056b3;
+      outline: 2px solid #003087;
+    }
+    .accessibility-menu {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background-color: #ffffff;
+      border: 2px solid #cccccc;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      width: 250px;
+      z-index: 1000;
+      display: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .accessibility-menu.open {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .accessibility-menu h2 {
+      font-size: 18px;
+      margin: 0 0 15px;
+      color: #333333;
+    }
+    .accessibility-menu button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      background-color: #007bff;
+      color: #ffffff;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+      text-align: left;
+    }
+    .accessibility-menu button:hover, .accessibility-menu button:focus {
+      background-color: #0056b3;
+      outline: 2px solid #003087;
+    }
+    .accessibility-menu button:focus {
+      outline-offset: 2px;
+    }
+    .high-contrast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    .high-contrast .accessibility-menu {
+      background-color: #1a1a1a;
+      border-color: #555555;
+    }
+    .high-contrast .accessibility-menu h2 {
+      color: #ffffff;
+    }
+    .high-contrast .accessibility-menu button {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    .high-contrast .accessibility-menu button:hover, .high-contrast .accessibility-menu button:focus {
+      background-color: #e0e0e0;
+    }
+    .high-contrast .accessibility-toggle {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    .high-contrast .accessibility-toggle:hover, .high-contrast .accessibility-toggle:focus {
+      background-color: #e0e0e0;
+    }
+    .dyslexia-friendly {
+      font-family: 'OpenDyslexic', sans-serif !important;
+      letter-spacing: 0.05em;
+    }
+    .colorblind-protanopia {
+      filter: url(#protanopia-filter);
+    }
+    .colorblind-deuteranopia {
+      filter: url(#deuteranopia-filter);
+    }
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    [tabindex="0"] {
+      outline: none;
+    }
+    .accessibility-menu button.active {
+      background-color: #28a745;
+    }
+  </style>
+  <svg style="display: none;">
+    <defs>
+      <filter id="protanopia-filter">
+        <feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0
+                                             0.558, 0.442, 0, 0, 0
+                                             0, 0.242, 0.758, 0, 0
+                                             0, 0, 0, 1, 0" />
+      </filter>
+      <filter id="deuteranopia-filter">
+        <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0
+                                             0.7, 0.3, 0, 0, 0
+                                             0, 0.3, 0.7, 0, 0
+                                             0, 0, 0, 1, 0" />
+      </filter>
+    </defs>
+  </svg>
+</head>
+<body>
+  <button class="accessibility-toggle" onclick="toggleAccessibilityMenu()" aria-label="Abrir menu de acessibilidade" title="Acessibilidade">♿</button>
+  <div class="accessibility-menu" role="region" aria-label="Menu de Acessibilidade">
+    <h2>Opções de Acessibilidade</h2>
+    <button onclick="changeFontSize(16)" aria-label="Definir tamanho da fonte para normal">Fonte: Normal</button>
+    <button onclick="changeFontSize(24)" aria-label="Definir tamanho da fonte para grande">Fonte: Grande</button>
+    <button onclick="changeFontSize(32)" aria-label="Definir tamanho da fonte para extra grande">Fonte: Extra Grande</button>
+    <button onclick="toggleHighContrast()" aria-label="Alternar modo de alto contraste">Alto Contraste</button>
+    <button onclick="toggleDyslexiaFont()" aria-label="Alternar fonte para dislexia">Fonte para Dislexia</button>
+    <button onclick="toggleColorBlind('protanopia')" aria-label="Alternar filtro para protanopia">Filtro Protanopia</button>
+    <button onclick="toggleColorBlind('deuteranopia')" aria-label="Alternar filtro para deuteranopia">Filtro Deuteranopia</button>
+    <button onclick="toggleTextToSpeech()" aria-label="Alternar leitura de texto">Leitura de Texto</button>
+    <button onclick="resetAccessibility()" aria-label="Restaurar configurações padrão">Restaurar Padrões</button>
+  </div>
+  <script>
+    let isTextToSpeechActive = false;
+
+    function toggleAccessibilityMenu() {
+      const menu = document.querySelector('.accessibility-menu');
+      menu.classList.toggle('open');
+      const toggleBtn = document.querySelector('.accessibility-toggle');
+      toggleBtn.setAttribute('aria-label', menu.classList.contains('open') ? 'Fechar menu de acessibilidade' : 'Abrir menu de acessibilidade');
+    }
+
+    function changeFontSize(size) {
+      document.body.style.fontSize = size + 'px';
+      document.querySelectorAll('.accessibility-menu button').forEach(btn => {
+        if (btn.textContent.includes('Fonte:') && !btn.textContent.includes(size)) {
+          btn.classList.remove('active');
+        } else if (btn.textContent.includes('Fonte:') && btn.textContent.includes(size)) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    function toggleHighContrast() {
+      document.body.classList.toggle('high-contrast');
+      const btn = document.querySelector('button[aria-label*="Alto Contraste"]');
+      btn.classList.toggle('active');
+    }
+
+    function toggleDyslexiaFont() {
+      document.body.classList.toggle('dyslexia-friendly');
+      const btn = document.querySelector('button[aria-label*="Dislexia"]');
+      btn.classList.toggle('active');
+    }
+
+    function toggleColorBlind(type) {
+      const otherType = type === 'protanopia' ? 'deuteranopia' : 'protanopia';
+      document.body.classList.remove(`colorblind-${otherType}`);
+      document.body.classList.toggle(`colorblind-${type}`);
+      const btn = document.querySelector(`button[aria-label*="Filtro ${type.charAt(0).toUpperCase() + type.slice(1)}"]`);
+      const otherBtn = document.querySelector(`button[aria-label*="Filtro ${otherType.charAt(0).toUpperCase() + otherType.slice(1)}"]`);
+      btn.classList.toggle('active');
+      otherBtn.classList.remove('active');
+    }
+
+    function toggleTextToSpeech() {
+      isTextToSpeechActive = !isTextToSpeechActive;
+      const btn = document.querySelector('button[aria-label*="Leitura de Texto"]');
+      btn.classList.toggle('active');
+      if (isTextToSpeechActive) {
+        document.querySelectorAll('.content p, .content h1').forEach(el => {
+          el.setAttribute('tabindex', '0');
+          el.addEventListener('focus', readText);
+        });
+      } else {
+        document.querySelectorAll('.content p, .content h1').forEach(el => {
+          el.removeEventListener('focus', readText);
+        });
+      }
+    }
+
+    function readText(event) {
+      if (isTextToSpeechActive) {
+        const text = event.target.textContent;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pt-BR';
+        speechSynthesis.speak(utterance);
+      }
+    }
+
+    function resetAccessibility() {
+      document.body.style.fontSize = '';
+      document.body.classList.remove('high-contrast', 'dyslexia-friendly', 'colorblind-protanopia', 'colorblind-deuteranopia');
+      isTextToSpeechActive = false;
+      document.querySelectorAll('.content p, .content h1').forEach(el => {
+        el.removeEventListener('focus', readText);
+      });
+      document.querySelectorAll('.accessibility-menu button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+    }
+
+    // Enable keyboard navigation
+    document.querySelectorAll('.accessibility-menu button, .accessibility-toggle').forEach(btn => {
+      btn.setAttribute('tabindex', '0');
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          btn.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
